@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 251 252 253; /* stone-50 */
+    --ink: 35 43 50; /* charcoal-slate */
+    color-scheme: light;
+  }
+
+  * {
+    border-color: theme("colors.stone.300");
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: theme("colors.stone.50");
+    color: theme("colors.navy.900");
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Friendly, sturdy headings in Montserrat (matches the FCW brand). */
+  h1, h2, h3, h4 {
+    font-family: theme("fontFamily.display");
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background-color: theme("colors.copper.500");
+    color: white;
+  }
+
+  /* Accessible, on-brand focus ring (WCAG AA). */
+  :focus-visible {
+    outline: 2px solid theme("colors.copper.500");
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Respect reduced-motion preferences globally. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Small uppercase tracked eyebrow label used across sections. The marker is a
+     mini "vertebrae" spine — three beads echoing the FCW logo's beaded column. */
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold uppercase tracking-label text-navy-600;
+  }
+
+  .eyebrow::before {
+    content: "";
+    @apply inline-block h-[5px] w-[17px] text-navy-500;
+    background-image:
+      radial-gradient(circle, currentColor 52%, transparent 56%),
+      radial-gradient(circle, currentColor 52%, transparent 56%),
+      radial-gradient(circle, currentColor 52%, transparent 56%);
+    background-size: 5px 5px;
+    background-position: 0 50%, 6px 50%, 12px 50%;
+    background-repeat: no-repeat;
+  }
+
+  /* Eyebrow marker on dark sections needs a brighter bead + legible label. */
+  .section-dark .eyebrow {
+    @apply text-navy-200;
+  }
+  .section-dark .eyebrow::before {
+    @apply text-copper-400;
+  }
+
+  /* Editorial body copy. */
+  .prose-body {
+    @apply text-base leading-relaxed text-navy-700 sm:text-lg;
+  }
+
+  /* Link underline that grows on hover. */
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute -bottom-0.5 left-0 h-px w-0 bg-current transition-all duration-300 ease-spring;
+  }
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+}
+
+@layer utilities {
+  /* Subtle film-grain overlay for warmth and depth. */
+  .grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Thin hairline divider in brand ink. */
+  .hairline {
+    @apply border-t border-stone-300/80;
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  }
+}

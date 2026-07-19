@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Foundation Chiropractic and Wellness">
+  <rect width="64" height="64" rx="14" fill="#FFFFFF"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.25" fill="none" stroke="#E9EEF2" stroke-width="1.5"/>
+  <line x1="32" y1="12" x2="32" y2="56" stroke="#487890" stroke-width="1.6" stroke-opacity="0.28"/>
+  <circle cx="32" cy="15" r="5" fill="#0B9444"/>
+  <circle cx="32" cy="26.5" r="5" fill="#487890"/>
+  <circle cx="32" cy="37" r="6.6" fill="#487890"/>
+  <circle cx="32" cy="47" r="5" fill="#487890"/>
+  <circle cx="32" cy="55.5" r="3.8" fill="#487890"/>
+</svg>
