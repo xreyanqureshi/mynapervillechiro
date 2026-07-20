@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import { MapPin, Phone, Mail, CalendarCheck, MessageCircle } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   description:
     "Visit Foundation Chiropractic and Wellness at 1601 Bond St, Suite 107, Naperville, IL 60563. Call (630) 216-4944, view hours and our map, or send us a message.",
   alternates: { canonical: "/contact" },
+  openGraph: openGraphFor("/contact"),
 };
 
 const mapSrc = `https://www.google.com/maps?q=${SITE.address.mapsQuery}&output=embed`;

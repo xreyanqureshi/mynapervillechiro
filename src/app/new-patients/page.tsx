@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import { ClipboardList, Stethoscope, Map, Sparkles, ShieldCheck, Wallet, ReceiptText, Check, Shirt, IdCard, FileText, Info } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { SITE } from "@/lib/site";
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   description:
     "Everything new patients need to know at Foundation Chiropractic in Naperville: what to expect on your first visit, what to bring, insurance & HSA/FSA, and transparent pricing. No referral needed.",
   alternates: { canonical: "/new-patients" },
+  openGraph: openGraphFor("/new-patients"),
 };
 
 const FIRST_VISIT: { icon: LucideIcon; title: string; body: string; time: string }[] = [

@@ -131,3 +131,61 @@
     mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   }
 }
+
+/* ==========================================================================
+   Accessibility widget — user preference overrides. Set via data-a11y-* on
+   <html> by AccessibilityWidget.tsx (and re-applied pre-paint by the no-flash
+   script in layout.tsx). Placed after all @tailwind layers so they win over
+   utilities. Self-contained: no external assets.
+   ========================================================================== */
+
+/* Larger text — root font-size scaling (the site is rem-based). */
+html[data-a11y-text="1"] {
+  font-size: 112.5%;
+}
+html[data-a11y-text="2"] {
+  font-size: 125%;
+}
+
+/* Higher contrast — boost content separation without recoloring (keeps the dark
+   sections readable). Filter targets <main> only, so the fixed header, mobile
+   bar, and this widget are unaffected. */
+html[data-a11y-contrast="on"] main {
+  filter: contrast(1.25);
+}
+
+/* Readable font — legible system stack + generous spacing (no bundled font). */
+html[data-a11y-font="on"] body {
+  font-family: Verdana, Tahoma, "Trebuchet MS", sans-serif !important;
+  letter-spacing: 0.03em;
+  word-spacing: 0.12em;
+  line-height: 1.75;
+}
+
+/* Highlight links — underline everything + a strong outline on hover/focus. */
+html[data-a11y-links="on"] a {
+  text-decoration: underline !important;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 2px;
+}
+html[data-a11y-links="on"] a:hover,
+html[data-a11y-links="on"] a:focus-visible {
+  outline: 2px solid theme("colors.copper.600");
+  outline-offset: 2px;
+}
+
+/* Bigger cursor — large high-visibility arrow (inline data URI, no asset). */
+html[data-a11y-cursor="on"],
+html[data-a11y-cursor="on"] * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath d='M4 2 L4 20 L9 15.5 L12.2 21.5 L15 20 L11.8 14.2 L18 14 Z' fill='%23000' stroke='%23fff' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, auto !important;
+}
+
+/* Pause animations — mirrors the reduced-motion media query. */
+html[data-a11y-motion="off"] *,
+html[data-a11y-motion="off"] *::before,
+html[data-a11y-motion="off"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}

@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat, Nunito } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
 import { SITE } from "@/lib/site";
 import { localBusinessJsonLd, websiteJsonLd } from "@/lib/jsonld";
@@ -9,6 +8,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileBookingBar } from "@/components/layout/MobileBookingBar";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
+import { AccessibilityWidget } from "@/components/a11y/AccessibilityWidget";
 import { ReviewsProvider } from "@/components/ui/ReviewsProvider";
 import { resolveReviewStats } from "@/lib/reviews";
 import { Analytics } from "@vercel/analytics/react";
@@ -98,6 +98,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       style={{ "--ann-h": SITE.announcement.show ? "2.5rem" : "0px" } as React.CSSProperties}
     >
       <body className="min-h-dvh font-sans antialiased">
+        {/* Re-apply saved accessibility preferences before paint (no flash). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var p=JSON.parse(localStorage.getItem('fcw-a11y')||'{}');var e=document.documentElement;if(p.text)e.setAttribute('data-a11y-text',String(p.text));if(p.contrast)e.setAttribute('data-a11y-contrast','on');if(p.font)e.setAttribute('data-a11y-font','on');if(p.links)e.setAttribute('data-a11y-links','on');if(p.cursor)e.setAttribute('data-a11y-cursor','on');if(p.motion)e.setAttribute('data-a11y-motion','off');}catch(e){}})();",
+          }}
+        />
         <JsonLd data={[localBusinessJsonLd(), websiteJsonLd()]} />
 
         <ReviewsProvider value={reviewStats}>
@@ -120,15 +127,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
         <Analytics />
 
-        {/* Accessibility widget (UserWay) — floating button + options menu on every
-            page. Renders only when the free account hash is configured. */}
-        {process.env.NEXT_PUBLIC_USERWAY_ACCOUNT && (
-          <Script
-            src="https://cdn.userway.org/widget.js"
-            data-account={process.env.NEXT_PUBLIC_USERWAY_ACCOUNT}
-            strategy="afterInteractive"
-          />
-        )}
+        {/* Self-hosted accessibility widget — floating button + options panel on
+            every page. No account, no third-party script. */}
+        <AccessibilityWidget />
       </body>
     </html>
   );

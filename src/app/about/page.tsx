@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import { Smile, Compass, Sprout, HeartHandshake, GraduationCap, HeartPulse } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   description:
     "Meet Dr. Tushar “Dr. T” Rawalji — National University of Health Sciences grad with 20 years of experience. Why he left high-volume care to build one-on-one chiropractic + rehab in Naperville.",
   alternates: { canonical: "/about" },
+  openGraph: openGraphFor("/about"),
 };
 
 // Dr. T's "Our Promise" — the values he runs the practice by (from his site).

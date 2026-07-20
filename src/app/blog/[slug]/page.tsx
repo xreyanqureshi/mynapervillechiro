@@ -26,10 +26,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
       type: "article",
+      url: `/blog/${post.slug}`,
+      siteName: SITE.name,
       title: post.title,
       description: post.description,
       publishedTime: post.date,
       authors: [post.author],
+      images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: post.title }],
     },
   };
 }

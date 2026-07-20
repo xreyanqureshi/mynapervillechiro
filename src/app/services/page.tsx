@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { SERVICES } from "@/lib/services";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
   description:
     "Explore our services in Naperville: chiropractic adjustments, dry needling, rehabilitation, and myofascial release — combined into one plan built around your body.",
   alternates: { canonical: "/services" },
+  openGraph: openGraphFor("/services"),
 };
 
 export default function ServicesPage() {

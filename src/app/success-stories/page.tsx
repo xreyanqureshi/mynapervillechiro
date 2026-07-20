@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import { TESTIMONIALS, VIDEO_TESTIMONIALS } from "@/lib/testimonials";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
   description:
     "Read and watch real patient success stories from Foundation Chiropractic and Wellness in Naperville, IL — people who got their movement, strength, and lives back.",
   alternates: { canonical: "/success-stories" },
+  openGraph: openGraphFor("/success-stories"),
 };
 
 export default function SuccessStoriesPage() {

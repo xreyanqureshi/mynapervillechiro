@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import { FAQS, FAQ_CATEGORIES } from "@/lib/faq";
 import { breadcrumbJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   description:
     "Answers to common questions about chiropractic care at Foundation Chiropractic in Naperville — first visits, insurance & HSA/FSA, whether adjustments hurt, how many visits you'll need, and more.",
   alternates: { canonical: "/faq" },
+  openGraph: openGraphFor("/faq"),
 };
 
 export default function FaqPage() {

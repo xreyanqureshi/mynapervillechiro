@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { LegalPage } from "@/components/layout/LegalPage";
 
@@ -6,6 +7,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy",
   description: `How ${SITE.name} collects, uses, and protects your information.`,
   alternates: { canonical: "/privacy" },
+  openGraph: openGraphFor("/privacy"),
   robots: { index: true, follow: false },
 };
 

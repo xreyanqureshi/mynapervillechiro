@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { LegalPage } from "@/components/layout/LegalPage";
 
@@ -6,6 +7,7 @@ export const metadata: Metadata = {
   title: "Terms of Use",
   description: `The terms and conditions governing your use of the ${SITE.name} website.`,
   alternates: { canonical: "/terms" },
+  openGraph: openGraphFor("/terms"),
   robots: { index: true, follow: false },
 };
 

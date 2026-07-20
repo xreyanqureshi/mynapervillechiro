@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { LegalPage } from "@/components/layout/LegalPage";
 
@@ -6,6 +7,7 @@ export const metadata: Metadata = {
   title: "Accessibility Statement",
   description: `${SITE.name} is committed to making our website accessible to everyone, in line with WCAG 2.1 AA.`,
   alternates: { canonical: "/accessibility" },
+  openGraph: openGraphFor("/accessibility"),
 };
 
 export default function AccessibilityPage() {
@@ -42,8 +44,9 @@ export default function AccessibilityPage() {
       <p>
         In addition to the standards above, an accessibility widget is available from a button in
         the corner of every page. It lets you adjust the experience to your needs — including larger
-        text, higher contrast, a dyslexia-friendly font, highlighted links, a bigger cursor, and
-        pausing animations — without leaving the site.
+        text, higher contrast, a more readable font, highlighted links, a bigger cursor, and
+        pausing animations — without leaving the site. Your choices are saved on your device and
+        stay applied as you browse.
       </p>
 
       <h2>Feedback</h2>

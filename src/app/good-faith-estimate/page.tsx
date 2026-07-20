@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import { LegalPage } from "@/components/layout/LegalPage";
 
@@ -7,6 +8,7 @@ export const metadata: Metadata = {
   description:
     "Your right to a Good Faith Estimate under the No Surprises Act for healthcare services at Foundation Chiropractic and Wellness.",
   alternates: { canonical: "/good-faith-estimate" },
+  openGraph: openGraphFor("/good-faith-estimate"),
 };
 
 export default function GoodFaithEstimatePage() {

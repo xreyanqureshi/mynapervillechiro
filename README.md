@@ -33,7 +33,6 @@ the review badge shows a safe "Read our reviews on Google"). Copy `.env.example`
 | `CONTACT_TO_EMAIL` | Inbox that receives submissions (default: the practice email). |
 | `CONTACT_FROM_EMAIL` | Verified sender (default: Resend's test sender until a domain is verified). |
 | `GOOGLE_PLACES_API_KEY` | Enables the **live** Google rating + review count (auto-updates every ~6h). |
-| `NEXT_PUBLIC_USERWAY_ACCOUNT` | Shows the [UserWay](https://userway.org) accessibility widget (floating button on every page). |
 
 ## Tech & decisions
 
@@ -56,7 +55,7 @@ the review badge shows a safe "Read our reviews on Google"). Copy `.env.example`
 - **Contact:** click-to-**text** the practice (prefilled SMS) + an email form wired to Resend.
 - **Live Google reviews:** the rating/count auto-update when `GOOGLE_PLACES_API_KEY` is set.
 - **Vercel Analytics** (`@vercel/analytics`) — activates automatically on Vercel.
-- **Accessibility widget** (UserWay) — floating options button site-wide when `NEXT_PUBLIC_USERWAY_ACCOUNT` is set; on top of the native WCAG 2.1 AA build.
+- **Accessibility widget** — a self-hosted floating button + options panel site-wide (larger text, higher contrast, readable font, highlighted links, bigger cursor, pause animations; saved per-device). No account or third-party script; on top of the native WCAG 2.1 AA build.
 
 ## Project structure
 
@@ -111,7 +110,6 @@ Change a value here and it updates everywhere, including the JSON-LD SEO schema.
 **Dev can do without the client:**
 - [ ] Create a Resend key → set `RESEND_API_KEY` (+ `CONTACT_FROM_EMAIL` once a domain is verified).
 - [ ] Create a Google Places key → set `GOOGLE_PLACES_API_KEY` (reads public data).
-- [ ] **Create a free UserWay account (userway.org) → set `NEXT_PUBLIC_USERWAY_ACCOUNT`** to show the accessibility widget (the floating button). The widget won't appear until this is set.
 
 ## SEO
 

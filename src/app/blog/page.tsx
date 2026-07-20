@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import { getAllPosts } from "@/lib/blog";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
   description:
     "Honest, jargon-free articles on back pain, headaches, injuries, and moving better — from Dr. Tushar Rawalji at Foundation Chiropractic in Naperville, IL.",
   alternates: { canonical: "/blog" },
+  openGraph: openGraphFor("/blog"),
 };
 
 export default function BlogIndexPage() {

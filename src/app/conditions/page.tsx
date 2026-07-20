@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { openGraphFor } from "@/lib/seo";
 import { CONDITION_CATEGORIES, conditionsByCategory } from "@/lib/conditions";
 import { breadcrumbJsonLd } from "@/lib/jsonld";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -12,6 +13,7 @@ export const metadata: Metadata = {
   description:
     "From low back pain and sciatica to headaches, sports injuries, and pinched nerves — see the conditions Foundation Chiropractic treats with combined adjustment and rehab care.",
   alternates: { canonical: "/conditions" },
+  openGraph: openGraphFor("/conditions"),
 };
 
 export default function ConditionsPage() {

@@ -26,8 +26,12 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     description: service.intro.slice(0, 155),
     alternates: { canonical: `/services/${service.slug}` },
     openGraph: {
+      type: "website",
+      url: `/services/${service.slug}`,
+      siteName: SITE.name,
       title: `${service.name} — ${SITE.shortName}`,
       description: service.tagline,
+      images: [{ url: SITE.ogImage, width: 1200, height: 630, alt: service.name }],
     },
   };
 }

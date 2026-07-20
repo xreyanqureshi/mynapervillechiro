@@ -27,12 +27,12 @@ const nextConfig = {
     // which will show as harmless report-only warnings.)
     const csp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com https://cdn.userway.org https://*.userway.org",
-      "style-src 'self' 'unsafe-inline' https://*.userway.org",
-      "img-src 'self' data: https://i.ytimg.com https://img.youtube.com https://*.userway.org",
-      "font-src 'self' https://*.userway.org",
-      "frame-src https://www.youtube-nocookie.com https://www.google.com https://*.userway.org",
-      "connect-src 'self' https://*.vercel-insights.com https://*.userway.org",
+      "script-src 'self' 'unsafe-inline' https://va.vercel-scripts.com",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data: https://i.ytimg.com https://img.youtube.com",
+      "font-src 'self'",
+      "frame-src https://www.youtube-nocookie.com https://www.google.com",
+      "connect-src 'self' https://*.vercel-insights.com",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",
