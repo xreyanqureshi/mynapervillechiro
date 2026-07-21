@@ -83,8 +83,8 @@ export const SITE = {
   social: {
     facebook: "https://www.facebook.com/fcwnaperville",
     facebookHandle: "fcwnaperville",
-    instagram: "https://www.instagram.com/mynapervillechiro",
-    instagramHandle: "mynapervillechiro",
+    instagram: "https://www.instagram.com/fcw.naperville",
+    instagramHandle: "fcw.naperville",
   },
 } as const;
 
